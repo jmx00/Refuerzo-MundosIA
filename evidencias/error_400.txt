@@ -1,0 +1,5 @@
+$ npm start -- "Una tormenta eléctrica amenaza la ciudad flotante" "Aerópolis, un archipiélago de islas que flotan sobre las nubes" nostalgia miedo esperanza
+Paso 1: mundo guardado en data/mundo_62ed257a.json
+Paso 2: el verso ya existía, no se llamó al modelo de texto.
+El servicio rechazó la petición. Revisa el modelo, la voz o que el verso no supere los 200 caracteres.
+codigo de salida: 1

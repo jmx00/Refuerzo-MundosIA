@@ -1,0 +1,52 @@
+=== MUNDO 1: primer intento ===
+$ npm start -- "Una tormenta eléctrica amenaza la ciudad flotante" "Aerópolis, un archipiélago de islas que flotan sobre las nubes" nostalgia miedo esperanza
+Paso 1: mundo guardado en data/mundo_62ed257a.json
+Paso 2: verso guardado en versos/mundo_62ed257a.txt
+Paso 3: audio guardado en audios/mundo_62ed257a.wav
+Listo. Escucha la carpeta audios/
+codigo de salida: 0
+
+=== MUNDO 2: primer intento ===
+$ npm start -- "Un faro sin luz" "Isla de niebla" soledad asombro calma
+Paso 1: mundo guardado en data/mundo_e2e44b0e.json
+Paso 2: verso guardado en versos/mundo_e2e44b0e.txt
+Paso 3: audio guardado en audios/mundo_e2e44b0e.wav
+Listo. Escucha la carpeta audios/
+codigo de salida: 0
+
+=== MUNDO 1: segunda ejecucion (reutiliza archivos) ===
+$ npm start -- "Una tormenta eléctrica amenaza la ciudad flotante" "Aerópolis, un archipiélago de islas que flotan sobre las nubes" nostalgia miedo esperanza
+Paso 1: mundo guardado en data/mundo_62ed257a.json
+Paso 2: el verso ya existía, no se llamó al modelo de texto.
+Paso 3: el audio ya existía, no se llamó al modelo de voz.
+Listo. Escucha la carpeta audios/
+codigo de salida: 0
+
+=== ARCHIVOS GENERADOS ===
+audios:
+total 176
+-rw-r--r-- 1 Aprendiz 197121 88244 Dec  1 13:35 mundo_62ed257a.wav
+-rw-r--r-- 1 Aprendiz 197121 88244 Dec  1 13:36 mundo_e2e44b0e.wav
+
+data:
+total 2
+-rw-r--r-- 1 Aprendiz 197121 283 Dec  1 13:37 mundo_62ed257a.json
+-rw-r--r-- 1 Aprendiz 197121 194 Dec  1 13:36 mundo_e2e44b0e.json
+
+versos:
+total 2
+-rw-r--r-- 1 Aprendiz 197121 165 Dec  1 13:35 mundo_62ed257a.txt
+-rw-r--r-- 1 Aprendiz 197121 154 Dec  1 13:36 mundo_e2e44b0e.txt
+
+=== CONTENIDO DE LOS VERSOS ===
+--- versos/mundo_62ed257a.txt
+La lluvia despierta en Aerópolis campanas de antiguos hogares,
+y el trueno muerde las islas suspendidas.
+Pero una brasa guía, sobre las nubes, el regreso del alba.
+--- versos/mundo_e2e44b0e.txt
+En la isla de niebla, el faro ciego escucha al mar.
+La soledad se vuelve cielo, y la calma abre sus alas;
+entre brumas, un asombro azul despierta sin voz.
+=== VALIDACION DE LOS WAV ===
+mundo_62ed257a.wav | bytes: 88244 | marca: RIFF | formato: WAVE
+mundo_e2e44b0e.wav | bytes: 88244 | marca: RIFF | formato: WAVE
