@@ -1,0 +1,25 @@
+{
+  "name": "versos-ia",
+  "version": "1.0.0",
+  "description": "Genera versos narrados para las pantallas de carga de mundos imaginarios: guarda el mundo en JSON, pide el verso a un modelo de lenguaje y el audio a un modelo de voz.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "versos",
+    "poesia",
+    "texto-a-voz",
+    "api-rest",
+    "fetch",
+    "nodejs",
+    "sena",
+    "mundos-imaginarios"
+  ],
+  "author": "Juan Gallego",
+  "license": "MIT",
+  "dependencies": {
+    "object-hash": "^3.0.0"
+  }
+}
