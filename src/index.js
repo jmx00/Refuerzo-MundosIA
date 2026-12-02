@@ -10,14 +10,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-let entornoCargado = true;
-try {
-  process.loadEnvFile(path.join(__dirname, '..', '.env'));
-} catch {
-  console.error('No se encontró el archivo .env. Copia .env.example como .env y escribe tus claves.');
-  entornoCargado = false;
-}
-
 const { USO, crearMundo, guardarMundo, leerMundo } = require('./mundo');
 const { escribirVerso, guardarVerso, leerVerso, rutaVerso } = require('./verso');
 const { generarVoz, guardarAudio, rutaAudio } = require('./voz');
@@ -66,8 +58,16 @@ function explicarError(error) {
 }
 
 async function main() {
-  // paso 1: validar los argumentos y guardar el mundo en data/mundo_<id>.json.
+  // paso 0: validar primero, incluso si todavia falta el archivo .env.
   const mundo = crearMundo(process.argv.slice(2));
+
+  try {
+    process.loadEnvFile(path.join(RAIZ, '.env'));
+  } catch {
+    throw new Error('No se encontró el archivo .env. Copia .env.example como .env y escribe tus claves.');
+  }
+
+  // paso 1: validar los argumentos y guardar el mundo en data/mundo_<id>.json.
   const rutaJson = guardarMundo(mundo);
   console.log(`Paso 1: mundo guardado en ${rutaVisible(rutaJson)}`);
 
@@ -98,11 +98,7 @@ async function main() {
 
 // paso 5a: si un paso falla, los archivos anteriores se conservan y el
 // programa termina con codigo 1 mostrando un mensaje entendible.
-if (entornoCargado) {
-  main().catch((error) => {
-    console.error(explicarError(error));
-    process.exitCode = 1;
-  });
-} else {
+main().catch((error) => {
+  console.error(explicarError(error));
   process.exitCode = 1;
-}
+});
